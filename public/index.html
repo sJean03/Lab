@@ -2,13 +2,101 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Node.js File Server</title>
+    <meta charset="UTF-8" />
+    <title>File Upload</title>
+    <style>
+        body {
+            background-color: #3b49df;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .upload-container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px 40px;
+            width: 320px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .upload-container h2 {
+            color: #3b49df;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        label {
+            display: block;
+            border: 2px dashed #3b49df;
+            border-radius: 6px;
+            padding: 40px 20px;
+            cursor: pointer;
+            color: #3b49df;
+            font-size: 14px;
+            margin-bottom: 25px;
+            user-select: none;
+            width: 100%;
+            height: 120px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        label .icon {
+            font-size: 30px;
+            line-height: 1;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        button {
+            background-color: #3b49df;
+            border: none;
+            padding: 12px 0;
+            width: 100%;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-transform: capitalize;
+        }
+
+        button:hover {
+            background-color: #2a36b0;
+        }
+    </style>
 </head>
 
 <body>
-    <h1>Welcome to the Node.js File Server</h1>
+
+    <div class="upload-container">
+        <h2>Upload Files</h2>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <label for="fileUpload" tabindex="0">
+                <div class="icon">⬆️</div>
+                Drag and drop here <br /> or <span style="text-decoration: underline; cursor: pointer;">browse</span>
+                <input type="file" id="fileUpload" name="file" required />
+            </label>
+
+            <button type="submit">Upload</button>
+        </form>
+    </div>
+
 </body>
 
 </html>
