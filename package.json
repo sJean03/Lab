@@ -3,15 +3,18 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
   "dependencies": {
+    "express": "^5.1.0",
     "formidable": "^3.5.4",
     "mime": "^4.0.7",
-    "mime-types": "^3.0.1"
-  }
+    "mime-types": "^3.0.1",
+    "multer": "^2.0.2"
+  },
+  "description": ""
 }
